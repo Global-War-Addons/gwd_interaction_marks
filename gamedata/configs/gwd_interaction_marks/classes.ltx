@@ -1,0 +1,29 @@
+; gwd_interaction_marks: the kinds of the marks (read by gwd_interaction_marks_classify.script on addon start).
+; What is interactive is decided by the code (game_object methods), here only the look and the exceptions.
+;
+; [item] [corpse] [box] [npc]:
+;   color - r, g, b (0..255) of the dot
+;   up    - how high (m) over the origin of the object the dot stands
+;
+; The kinds: item - an item on the ground; corpse - a dead stalker / mutant with something in the inventory;
+; box - a not empty inventory box (a stash too); npc - a living stalker (the option, off by default).
+
+[item]
+color = 255, 240, 160
+up    = 0.3
+
+[corpse]
+color = 255, 110, 90
+up    = 0.4
+
+[box]
+color = 120, 200, 255
+up    = 0.9
+
+[npc]
+color = 150, 255, 150
+up    = 1.9
+
+; The sections of the items that never get a dot (a thrown bolt and so on). Comma separated.
+[ignore]
+sections = bolt

@@ -1,0 +1,130 @@
+-- gwd_interaction_marks_classify - what is "interactive": the kind of an object near the player.
+--
+-- kind_of(obj, cfg) -> the kind (a table of KINDS) or nil. The kinds (configs\gwd_interaction_marks\classes.ltx):
+--   item   - an item lying on the ground (not in an inventory), the section is not in [ignore] sections;
+--   corpse - a dead stalker / mutant with something in the inventory (the check is made on every scan: the loot may
+--            be taken);
+--   box    - an inventory box (a stash too) that is not empty;
+--   npc    - a living stalker (the option, off by default).
+-- Nothing here is slow: only game_object methods and tables; the section answer is cached.
+
+local ADDON_ID = "gwd_interaction_marks"
+local INI_NAME = "gwd_interaction_marks\\classes.ltx"
+
+-- id -> {id, r, g, b, argb, up}: up - how high over the object origin the mark stands (m)
+KINDS = {}
+
+local ignore_sections = {}
+-- section -> true | false (is a mark allowed for an item of this section); filled while the game runs
+local section_cache = {}
+
+local function log(fmt, ...)
+  utils.debug("[addon:" .. ADDON_ID .. "] " .. fmt, ...)
+end
+
+local function ini_str(ini, section, key)
+  if ini:section_exist(section) and ini:line_exist(section, key) then
+    return ini:r_string(section, key)
+  end
+  return nil
+end
+
+local function load_kind(ini, id, def_up)
+  local rgb = {}
+  local s = ini_str(ini, id, "color")
+  if s then
+    for word in string.gmatch(s, "[^,%s]+") do
+      rgb[#rgb + 1] = tonumber(word)
+    end
+  end
+  local k = {
+    id = id,
+    r = rgb[1] or 255,
+    g = rgb[2] or 255,
+    b = rgb[3] or 255,
+    up = tonumber(ini_str(ini, id, "up")) or def_up
+  }
+  k.argb = GetARGB(235, k.r, k.g, k.b)
+  KINDS[id] = k
+end
+
+-- Reads the ltx (on addon start)
+function init()
+  KINDS = {}
+  ignore_sections = {}
+  section_cache = {}
+  local ini = ini_file(INI_NAME)
+  load_kind(ini, "item", 0.3)
+  load_kind(ini, "corpse", 0.4)
+  load_kind(ini, "box", 0.9)
+  load_kind(ini, "npc", 1.9)
+  local list = ini_str(ini, "ignore", "sections")
+  if list then
+    for word in string.gmatch(list, "[^,%s]+") do
+      ignore_sections[word] = true
+    end
+  end
+  log("classes loaded")
+end
+
+function shutdown()
+  KINDS = {}
+  ignore_sections = {}
+  section_cache = {}
+end
+
+-- A dead stalker / mutant: has something in the inventory
+local function corpse_with_loot(obj)
+  return obj:object_count() > 0
+end
+
+local function item_allowed(obj)
+  local section = obj:section()
+  local ok = section_cache[section]
+  if ok == nil then
+    ok = not ignore_sections[section]
+    section_cache[section] = ok
+  end
+  return ok
+end
+
+-- The kind of the object (a table of KINDS) or nil: not interesting now. cfg: show_items / show_corpses / show_boxes /
+-- show_npcs / show_artefacts (booleans of the options)
+function kind_of(obj, cfg)
+  if obj:id() == 0 then
+    return nil -- the player
+  end
+  if obj:is_inventory_box() then
+    if cfg.show_boxes and not obj:is_inv_box_empty() then
+      return KINDS.box
+    end
+    return nil
+  end
+  if obj:is_stalker() then
+    if obj:alive() then
+      if cfg.show_npcs then
+        return KINDS.npc
+      end
+    elseif cfg.show_corpses and corpse_with_loot(obj) then
+      return KINDS.corpse
+    end
+    return nil
+  end
+  if obj:is_monster() then
+    if not obj:alive() and cfg.show_corpses and corpse_with_loot(obj) then
+      return KINDS.corpse
+    end
+    return nil
+  end
+  if cfg.show_items and obj:is_inventory_item() then
+    -- artefacts on the ground would give away the hidden ones in the anomalies: only by the option
+    if not cfg.show_artefacts and IsArtefact(obj) then
+      return nil
+    end
+    if not item_allowed(obj) then
+      return nil
+    end
+    return KINDS.item
+  end
+  return nil
+end

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The dot of a mark (gwd_interaction_marks_main.script), screen 1024x768 (4:3).
+  The wide screen variant is gwd_interaction_marks_16.xml (the engine picks it itself); the layout is the same: the HUD
+  window is 1024x768 and is stretched over the whole screen. The script sets the size (the nearest dot is bigger) and
+  the colour itself. Texture: ui\ui_gwd_im_dot.dds (temporary, drawn by a script - see README).
+-->
+<w>
+	<gwd_im_dot x="0" y="0" width="14" height="14" stretch="1">
+		<texture>ui\ui_gwd_im_dot</texture>
+	</gwd_im_dot>
+</w>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Strings of the gwd_interaction_marks addon (english). The same ids in text\rus and text\eng. -->
+<string_table>
+    <string id="ui_mm_gwd_interaction_marks">
+        <text>Interaction marks</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_enabled">
+        <text>Show the marks</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_enabled_hint">
+        <text>Dots over the items, corpses and boxes near you.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_hide_in_dialogs">
+        <text>Hide in windows</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_hide_in_dialogs_hint">
+        <text>Hide the dots in the inventory, the PDA and dialogs.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_items">
+        <text>Items on the ground</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_items_hint">
+        <text>A dot over the items lying on the ground.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_corpses">
+        <text>Corpses with loot</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_corpses_hint">
+        <text>A dot over the corpses that have something to take.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_boxes">
+        <text>Boxes and stashes</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_boxes_hint">
+        <text>A dot over the boxes and stashes that are not empty.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_artefacts">
+        <text>Artefacts on the ground</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_artefacts_hint">
+        <text>A dot over the artefacts on the ground. It gives away the artefacts hidden in the anomalies, so it is off by default.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_npcs">
+        <text>Living NPCs</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_show_npcs_hint">
+        <text>A dot over the living stalkers. Many dots, off by default.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_require_los">
+        <text>Line of sight only</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_require_los_hint">
+        <text>Do not show the dots of the objects behind walls.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_radius">
+        <text>Radius, m</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_radius_hint">
+        <text>The objects farther than this are not marked.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_scan_period_ms">
+        <text>Scan period, ms</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_scan_period_ms_hint">
+        <text>How often to look for the objects around. A bigger value is a lower load, but the dots appear later.</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_max_marks">
+        <text>Mark limit</text>
+    </string>
+    <string id="ui_mm_gwd_interaction_marks_max_marks_hint">
+        <text>How many dots to show at once (the nearest).</text>
+    </string>
+</string_table>
