@@ -1,6 +1,12 @@
 Русский: [README.md](README.md)
 
+<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.png" width="112" align="right" alt="Interaction Marks">
+
 # gwd_interaction_marks — Interaction Marks
+
+**Global-War-Dev** · [Player guide](https://github.com/Global-War-Addons/gwd_interaction_marks/blob/main/catalog/description.en.md) · [Latest release](https://github.com/Global-War-Addons/gwd_interaction_marks/releases/latest)
+
+In the launcher, open **Addons → Catalog**, or download `gwd_interaction_marks-<version>.zip` and install it from **Addons → Installed**.
 
 A GlobalWar addon: small dots over the objects near the player that you can interact with. Settings — the tab "Interaction marks".
 

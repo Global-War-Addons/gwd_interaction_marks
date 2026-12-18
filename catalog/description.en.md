@@ -1,10 +1,8 @@
-Interaction marks: see what lies around you.
+Coloured dots help you spot loose items, bodies with loot, and non-empty crates and stashes.
+Each kind of object has its own colour. The nearest dot is larger than the rest.
 
-- **What is marked.** Items on the ground, corpses with loot, boxes and stashes that are not empty. Living stalkers - by an option.
-- **Colour.** The item, the corpse, the box and the NPC have different colours. The nearest dot is bigger than the others.
-- **Not through walls.** Only what you can see has a dot (can be turned off).
-- **Light.** A scan every half a second (configurable), a limit of the dots, the default radius is 12 m.
-- **Hides** in the inventory, the PDA and dialogs.
-- **Settings.** The tab "Interaction marks": radius, scan period, limit, what to show.
+- By default, the addon checks within 12 metres every half second. Walls block the marks.
+- In Interaction Marks, adjust the range, scan interval and number of dots. Choose which objects to show or enable dots for living stalkers.
+- Dots disappear while you use the inventory, PDA or dialogue windows.
 
-The dots stick to the objects without jitter on the updated GlobalWar engine (`level.ui_anchor`). On the old engine they lag when the camera turns.
+On engine builds with `level.ui_anchor`, dots stay attached to objects as you turn the camera. On older builds they may lag behind.

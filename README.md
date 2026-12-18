@@ -1,6 +1,12 @@
 English: [README.EN.md](README.EN.md)
 
+<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.png" width="112" align="right" alt="Точки взаимодействия">
+
 # gwd_interaction_marks — Точки взаимодействия
+
+**Global-War-Dev** · [Описание для игроков](https://github.com/Global-War-Addons/gwd_interaction_marks/blob/main/catalog/description.md) · [Последний релиз](https://github.com/Global-War-Addons/gwd_interaction_marks/releases/latest)
+
+Откройте в лаунчере **Аддоны → Каталог** или скачайте `gwd_interaction_marks-<версия>.zip` и выберите **Аддоны → Установленные → Установить из zip**.
 
 Аддон GlobalWar: маленькие точки над объектами рядом с игроком, с которыми можно взаимодействовать. Настройки — вкладка «Точки взаимодействия».
 
