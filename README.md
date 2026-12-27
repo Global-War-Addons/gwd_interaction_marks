@@ -1,6 +1,6 @@
 English: [README.EN.md](README.EN.md)
 
-<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.png" width="112" align="right" alt="Точки взаимодействия">
+<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.webp" width="112" align="right" alt="Точки взаимодействия">
 
 # gwd_interaction_marks — Точки взаимодействия
 

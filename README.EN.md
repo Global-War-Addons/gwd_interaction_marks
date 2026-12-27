@@ -1,6 +1,6 @@
 Русский: [README.md](README.md)
 
-<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.png" width="112" align="right" alt="Interaction Marks">
+<img src="https://raw.githubusercontent.com/Global-War-Addons/gwd_interaction_marks/main/catalog/icon.webp" width="112" align="right" alt="Interaction Marks">
 
 # gwd_interaction_marks — Interaction Marks
 
